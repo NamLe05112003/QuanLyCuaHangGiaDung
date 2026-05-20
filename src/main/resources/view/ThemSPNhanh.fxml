@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefWidth="550.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ThemSPNhanhController">
+    <children>
+        <VBox spacing="15.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+            <children>
+                <Label text="KHỞI TẠO SẢN PHẨM MỚI" textFill="#2980b9">
+                    <font><Font name="System Bold" size="20.0" /></font>
+                </Label>
+
+                <HBox spacing="15.0">
+                    <children>
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <VBox spacing="3.0">
+                                    <Label text="Tên sản phẩm"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                    <TextField fx:id="txtTenSP" prefHeight="30.0" />
+                                </VBox>
+                                <VBox spacing="3.0">
+                                    <Label text="Danh mục"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                    <ComboBox fx:id="cbLoaiSP" prefHeight="30.0" maxWidth="Infinity" promptText="-- Chọn --" />
+                                </VBox>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                            <Label text="Giá bán"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                            <TextField fx:id="txtGiaBan" prefHeight="30.0" />
+                                        </VBox>
+                                        <VBox spacing="3.0" prefWidth="100.0">
+                                            <Label text="Bảo hành"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                            <TextField fx:id="txtBaoHanh" prefHeight="30.0" text="12" />
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <VBox spacing="3.0">
+                                    <Label text="Trạng thái mở bán"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                    <ComboBox fx:id="cbTrangThai" prefHeight="30.0" maxWidth="Infinity" />
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="TOP_CENTER" prefWidth="130.0" spacing="10.0">
+                            <children>
+                                <VBox alignment="CENTER" prefHeight="140.0" prefWidth="130.0" style="-fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-background-color: #ecf0f1;">
+                                    <children>
+                                        <ImageView fx:id="imgSanPham" fitHeight="130.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
+                                    </children>
+                                </VBox>
+                                <Button mnemonicParsing="false" onAction="#chonAnh" prefHeight="30.0" prefWidth="130.0" style="-fx-cursor: hand;" text="📷 Chọn ảnh" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#dongForm" prefHeight="35.0" prefWidth="90.0" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Hủy" />
+                        <Button mnemonicParsing="false" onAction="#luuSanPham" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Lưu và Quay lại Kho" />
+                    </children>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

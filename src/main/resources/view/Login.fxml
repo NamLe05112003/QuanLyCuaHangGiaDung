@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane
+        prefWidth="500.0"
+        prefHeight="580.0"
+        style="-fx-background-color: linear-gradient(to bottom right, #1a1a2e, #16213e, #0f3460);"
+        xmlns="http://javafx.com/javafx/17"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="controller.Logincontroller">
+
+    <VBox
+            alignment="CENTER"
+            prefWidth="500.0"
+            prefHeight="580.0">
+
+        <!-- Card trắng bo góc -->
+        <VBox
+                alignment="TOP_CENTER"
+                prefWidth="380.0"
+                maxWidth="380.0"
+                style="-fx-background-color: white;
+               -fx-background-radius: 20;
+               -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 30, 0, 0, 10);">
+
+            <!-- ===== Header gradient ===== -->
+            <VBox
+                    alignment="CENTER"
+                    prefHeight="148.0"
+                    spacing="7.0"
+                    style="-fx-background-color: linear-gradient(to right, #0f3460, #e94560);
+                   -fx-background-radius: 20 20 0 0;">
+                <padding><Insets top="26.0" bottom="26.0" left="20.0" right="20.0" /></padding>
+
+                <Label text="🛒" style="-fx-font-size: 36px;" />
+
+                <Label text="GIA DỤNG TRƯỜNG THỊNH"
+                       textFill="WHITE"
+                       style="-fx-font-weight: bold; -fx-font-size: 18px;" />
+
+                <Label text="Hệ thống quản lý bán hàng"
+                       textFill="rgba(255,255,255,0.78)"
+                       style="-fx-font-size: 12px;" />
+            </VBox>
+
+            <!-- ===== Body form ===== -->
+            <VBox spacing="14.0"
+                  style="-fx-background-color: white; -fx-background-radius: 0 0 20 20;">
+                <padding><Insets top="28.0" bottom="28.0" left="36.0" right="36.0" /></padding>
+
+                <Label text="Đăng nhập vào tài khoản"
+                       textFill="#555555"
+                       style="-fx-font-size: 13px;">
+                    <VBox.margin><Insets bottom="2.0" /></VBox.margin>
+                </Label>
+
+                <!-- Tên đăng nhập -->
+                <VBox spacing="6.0">
+                    <Label text="👤  Tên đăng nhập"
+                           textFill="#333333"
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;" />
+                    <TextField
+                            fx:id="txtTenDangNhap"
+                            prefHeight="42.0"
+                            promptText="Nhập tên đăng nhập..."
+                            style="-fx-background-radius: 8px;
+                           -fx-border-color: #dde1e7;
+                           -fx-border-radius: 8px;
+                           -fx-border-width: 1.5px;
+                           -fx-padding: 0 12 0 12;
+                           -fx-font-size: 13px;" />
+                </VBox>
+
+                <!-- Mật khẩu -->
+                <VBox spacing="6.0">
+                    <Label text="🔒  Mật khẩu"
+                           textFill="#333333"
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;" />
+                    <PasswordField
+                            fx:id="txtMatKhau"
+                            prefHeight="42.0"
+                            promptText="Nhập mật khẩu..."
+                            style="-fx-background-radius: 8px;
+                           -fx-border-color: #dde1e7;
+                           -fx-border-radius: 8px;
+                           -fx-border-width: 1.5px;
+                           -fx-padding: 0 12 0 12;
+                           -fx-font-size: 13px;" />
+                </VBox>
+
+                <!-- Thông báo lỗi -->
+                <Label fx:id="lblThongBao"
+                       prefHeight="18.0"
+                       textFill="#e74c3c"
+                       wrapText="true"
+                       style="-fx-font-size: 12px;" />
+
+                <!-- Nút đăng nhập -->
+                <Button
+                        maxWidth="Infinity"
+                        mnemonicParsing="false"
+                        onAction="#xuLyDangNhap"
+                        prefHeight="46.0"
+                        text="ĐĂNG NHẬP"
+                        style="-fx-background-color: linear-gradient(to right, #0f3460, #e94560);
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-font-size: 14px;
+                       -fx-background-radius: 10px;
+                       -fx-cursor: hand;
+                       -fx-effect: dropshadow(gaussian, rgba(233,69,96,0.4), 10, 0, 0, 4);">
+                    <VBox.margin><Insets top="4.0" /></VBox.margin>
+                </Button>
+
+                <Label text="© 2025 Gia Dụng Trường Thịnh"
+                       textFill="#aaaaaa"
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       style="-fx-font-size: 11px;">
+                    <VBox.margin><Insets top="4.0" /></VBox.margin>
+                </Label>
+
+            </VBox>
+        </VBox>
+    </VBox>
+</StackPane>

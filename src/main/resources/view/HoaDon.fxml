@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane style="-fx-background-color: #f0f2f5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HoaDonController">
+    <children>
+        <VBox spacing="15.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+            <children>
+                <HBox alignment="CENTER" prefHeight="40.0"><Label text="QUẢN LÝ HÓA ĐƠN BÁN HÀNG" textFill="#2980b9"><font><Font name="System Bold" size="26.0" /></font></Label></HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+                    <children>
+                        <VBox spacing="5.0"><Label text="Tìm kiếm hóa đơn"><font><Font name="System Bold" size="12.0" /></font></Label>
+                            <TextField fx:id="txtTimKiemHD" prefHeight="35.0" prefWidth="220.0" promptText="🔍 Nhập mã HD hoặc tên khách..." />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <!-- Nhân viên được dùng nút này -->
+                        <Button onAction="#xemChiTietHoaDon" prefHeight="40.0" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;" text="👁️ XEM CT" />
+
+                        <!-- ★ Chỉ Admin mới thấy 3 nút dưới đây ★ -->
+                        <Button onAction="#suaHoaDon" prefHeight="40.0" style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold;" text="✏️ SỬA" />
+                        <Button fx:id="btnHuyHoaDon" onAction="#huyHoaDon" prefHeight="40.0" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold;" text="🚫 HỦY" />
+                        <Button fx:id="btnXoaHoaDon" onAction="#xoaHoaDon" prefHeight="40.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" text="❌ XÓA" />
+
+                        <!-- Nhân viên được tạo mới -->
+                        <Button onAction="#moPopupLapHoaDon" prefHeight="40.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" text="➕ TẠO MỚI" />
+                    </children>
+                </HBox>
+
+                <TableView fx:id="tvHoaDon" VBox.vgrow="ALWAYS" style="-fx-font-size: 13px;">
+                    <columns>
+                        <TableColumn fx:id="colMaHD" prefWidth="70.0" text="Mã HD" />
+                        <TableColumn fx:id="colNgayLap" prefWidth="150.0" text="Ngày Lập" />
+                        <TableColumn fx:id="colKhachHang" prefWidth="180.0" text="Tên Khách Hàng" />
+                        <TableColumn fx:id="colNhanVien" prefWidth="150.0" text="Nhân Viên" />
+                        <TableColumn fx:id="colTongTien" prefWidth="150.0" text="Tổng Tiền" style="-fx-alignment: center-right; -fx-font-weight: bold;" />
+                        <TableColumn fx:id="colTrangThai" prefWidth="120.0" text="Trạng Thái" style="-fx-alignment: center;" />
+                        <TableColumn fx:id="colXacNhan" prefWidth="90.0" text="Đã TT" style="-fx-alignment: center;" />
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

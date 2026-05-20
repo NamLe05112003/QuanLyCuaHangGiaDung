@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #f4f4f4;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ChamCongController">
+    <children>
+        <Label alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="40.0" prefWidth="1080.0"
+               text="QUẢN LÝ CHẤM CÔNG NHÂN VIÊN" textFill="#2c3e50"
+               AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="15.0">
+            <font><Font name="System Bold" size="24.0" /></font>
+        </Label>
+
+        <HBox layoutX="20.0" layoutY="70.0" prefHeight="610.0" prefWidth="1060.0" spacing="20.0"
+              AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0"
+              AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="70.0">
+            <children>
+
+                <!-- ══ PANEL TRÁI: Form chi tiết + Nút ══ -->
+                <VBox prefHeight="610.0" prefWidth="350.0" spacing="15.0"
+                      style="-fx-background-color: white; -fx-background-radius: 10;
+                             -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+                             -fx-padding: 20;">
+                    <children>
+                        <Label text="Thông tin chi tiết" textFill="#2980b9">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Label>
+
+                        <VBox spacing="5.0">
+                            <Label text="Mã Nhân Viên"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <TextField fx:id="txtMaNV" prefHeight="35.0" promptText="Mã NV" />
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <Label text="Tên Nhân Viên"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <TextField fx:id="txtTenNV" prefHeight="35.0" promptText="Tên NV" />
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <Label text="Ngày Chấm Công"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <DatePicker fx:id="dpNgayChamCong" prefHeight="35.0" prefWidth="310.0" />
+                        </VBox>
+
+                        <HBox spacing="10.0">
+                            <children>
+                                <VBox prefWidth="150.0" spacing="5.0">
+                                    <Label text="Giờ Vào"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <TextField fx:id="txtGioVao" prefHeight="35.0" promptText=" " />
+                                </VBox>
+                                <VBox prefWidth="150.0" spacing="5.0">
+                                    <Label text="Giờ Ra"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <TextField fx:id="txtGioRa" prefHeight="35.0" promptText=" " />
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <VBox spacing="5.0">
+                            <Label text="Trạng Thái"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <ComboBox fx:id="cbTrangThai" prefHeight="35.0" prefWidth="310.0" promptText="-- Chọn trạng thái --" />
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS" />
+
+                        <!--
+                            Layout nút theo quyền:
+                            Admin    → [ 🔄 Cập nhật ] [ ✨ Làm mới ]
+                                       [    🗑 Xóa bản ghi          ]
+                            Nhân viên→ [      ✨ Làm mới             ]
+                                       (Cập nhật và Xóa bị ẩn)
+                        -->
+                        <VBox spacing="10.0">
+                            <!-- Hàng 1: Cập nhật (chỉ Admin) + Làm mới (luôn hiện) -->
+                            <HBox spacing="10.0">
+                                <!-- ★ Chỉ Admin mới thấy ★ -->
+                                <Button fx:id="btnCapNhatChamCong"
+                                        mnemonicParsing="false" onAction="#capNhatChamCong"
+                                        prefHeight="40.0" maxWidth="Infinity"
+                                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"
+                                        text="🔄 Cập nhật" HBox.hgrow="ALWAYS" />
+                                <!-- Luôn hiện -->
+                                <Button mnemonicParsing="false" onAction="#lamMoiGiaoDien"
+                                        prefHeight="40.0" maxWidth="Infinity"
+                                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"
+                                        text="✨ Làm mới" HBox.hgrow="ALWAYS" />
+                            </HBox>
+                            <!-- Hàng 2: Xóa bản ghi (chỉ Admin) -->
+                            <Button fx:id="btnXoaChamCong"
+                                    mnemonicParsing="false" onAction="#xoaChamCong"
+                                    prefHeight="40.0" maxWidth="Infinity"
+                                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"
+                                    text="🗑 Xóa bản ghi" />
+                        </VBox>
+
+                    </children>
+                </VBox>
+
+                <!-- ══ PANEL PHẢI: Bộ lọc + Bảng ══ -->
+                <VBox prefHeight="610.0" prefWidth="690.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="690.0" spacing="15.0"
+                              style="-fx-background-color: white; -fx-background-radius: 10;
+                                     -fx-padding: 10 20;
+                                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                            <children>
+                                <Label text="Từ ngày:"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                <DatePicker fx:id="dpTuNgay" prefHeight="35.0" prefWidth="140.0" />
+                                <Label text="Đến ngày:"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                <DatePicker fx:id="dpDenNgay" prefHeight="35.0" prefWidth="140.0" />
+                                <Button mnemonicParsing="false" onAction="#locDuLieu"
+                                        prefHeight="35.0" prefWidth="90.0"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"
+                                        text="🔍 Lọc" />
+                            </children>
+                        </HBox>
+
+                        <TableView fx:id="tvChamCong" prefHeight="530.0" prefWidth="690.0"
+                                   style="-fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                                   VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colMaNV"      prefWidth="70.0"  style="-fx-alignment: center;" text="Mã NV" />
+                                <TableColumn fx:id="colTenNV"     prefWidth="160.0" text="Tên Nhân Viên" />
+                                <TableColumn fx:id="colNgay"      prefWidth="120.0" style="-fx-alignment: center;" text="Ngày" />
+                                <TableColumn fx:id="colGioVao"    prefWidth="100.0" style="-fx-alignment: center;" text="Giờ Vào" />
+                                <TableColumn fx:id="colGioRa"     prefWidth="100.0" style="-fx-alignment: center;" text="Giờ Ra" />
+                                <TableColumn fx:id="colTrangThai" prefWidth="130.0" style="-fx-alignment: center;" text="Trạng Thái" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                    </children>
+                </VBox>
+
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

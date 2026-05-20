@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="450.0" prefWidth="800.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ChiTietPhieuNhapController">
+    <children>
+        <VBox spacing="10.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+            <children>
+                <Label fx:id="lblTieuDe" text="Chi tiết Phiếu Nhập #" textFill="#2980b9">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+
+                <TableView fx:id="tvChiTiet" VBox.vgrow="ALWAYS" style="-fx-font-size: 13px;">
+                    <columns>
+                        <TableColumn fx:id="colMaCTNK" prefWidth="80.0" text="Mã CTNK" />
+                        <TableColumn fx:id="colMaSP" prefWidth="60.0" text="Mã SP" />
+                        <TableColumn fx:id="colTenSP" prefWidth="250.0" text="Tên Sản Phẩm" />
+                        <TableColumn fx:id="colSoLuong" prefWidth="80.0" text="Số Lượng" style="-fx-alignment: center;" />
+                        <TableColumn fx:id="colDonGia" prefWidth="120.0" text="Đơn Giá Nhập" style="-fx-alignment: center-right;" />
+                        <TableColumn fx:id="colThanhTien" prefWidth="130.0" text="Thành Tiền" style="-fx-alignment: center-right; -fx-font-weight: bold;" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
