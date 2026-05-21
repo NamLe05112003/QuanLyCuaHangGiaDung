@@ -4,6 +4,7 @@ import controller.ThongKeController.*;
 import database.dbconnect;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.*;
 
 public class ThongKeDao {
@@ -34,7 +35,9 @@ public class ThongKeDao {
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
             while (rs.next()) map.put(rs.getString("PhuongThucTT"), rs.getInt("SoLuong"));
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return map;
     }
 
@@ -49,7 +52,9 @@ public class ThongKeDao {
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
             while (rs.next()) map.put(rs.getString("TenSP"), rs.getInt("TongBan"));
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return map;
     }
 
@@ -61,11 +66,15 @@ public class ThongKeDao {
             pstmt.setDate(2, java.sql.Date.valueOf(denNgay));
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) return rs.getDouble(1);
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return 0;
     }
 
-    /** Thống kê theo tháng — 12 tháng gần nhất */
+    /**
+     * Thống kê theo tháng — 12 tháng gần nhất
+     */
     public List<ThongKeThangModel> getThongKeTheoThang() {
         List<ThongKeThangModel> list = new ArrayList<>();
         String sql = "SELECT DATE_FORMAT(NgayLap, '%m/%Y') AS ThoiGian, COUNT(MaHD) AS TongDon, SUM(TongThanhToan) AS DoanhThu " +
@@ -83,7 +92,9 @@ public class ThongKeDao {
                 tk.setLoiNhuan(tk.getDoanhThu() - tk.getChiPhi());
                 list.add(tk);
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -121,7 +132,9 @@ public class ThongKeDao {
                 tk.setLoiNhuan(tk.getDoanhThu() - tk.getChiPhi());
                 list.add(tk);
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -157,7 +170,9 @@ public class ThongKeDao {
                         rs.getInt("SoLuongTon")
                 ));
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -191,7 +206,9 @@ public class ThongKeDao {
                         rs.getDouble("SoGioLam")
                 ));
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -229,7 +246,9 @@ public class ThongKeDao {
                         rs.getDouble("SoGioLam")
                 ));
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -256,7 +275,9 @@ public class ThongKeDao {
                         rs.getDouble("TongChiTieu")
                 ));
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -287,7 +308,9 @@ public class ThongKeDao {
             while (rs.next()) {
                 map.put(rs.getString("TenDM"), rs.getDouble("DoanhThu"));
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return map;
     }
 
@@ -321,7 +344,9 @@ public class ThongKeDao {
             while (rs.next()) {
                 map.put(rs.getString("TenDM"), rs.getDouble("DoanhThu"));
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return map;
     }
 
@@ -333,7 +358,45 @@ public class ThongKeDao {
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
             if (rs.next()) return rs.getDouble(1);
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return 0;
     }
+
+    /**
+     * Lấy thống kê theo tháng trong khoảng [tuNgay, denNgay].
+     * Group by tháng/năm, dùng cho TC27/TC28 trong unit test.
+     */
+    public List<ThongKeThangModel> layThongKeTheoThang(LocalDate tuNgay, LocalDate denNgay) {
+        List<ThongKeThangModel> list = new ArrayList<>();
+        String sql = "SELECT DATE_FORMAT(NgayLap, '%m/%Y') AS ThoiGian, " +
+                "COUNT(MaHD) AS TongDon, " +
+                "SUM(TongThanhToan) AS DoanhThu " +
+                "FROM HoaDon " +
+                "WHERE TrangThai = 'Hoàn thành' " +
+                "  AND DATE(NgayLap) >= ? " +
+                "  AND DATE(NgayLap) <= ? " +
+                "GROUP BY DATE_FORMAT(NgayLap, '%m/%Y') " +
+                "ORDER BY MIN(NgayLap) ASC";
+        try (Connection conn = dbconnect.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setDate(1, java.sql.Date.valueOf(tuNgay));
+            pstmt.setDate(2, java.sql.Date.valueOf(denNgay));
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                ThongKeThangModel tk = new ThongKeThangModel();
+                tk.setThoiGian(rs.getString("ThoiGian"));
+                tk.setTongDon(rs.getInt("TongDon"));
+                tk.setDoanhThu(rs.getDouble("DoanhThu"));
+                tk.setChiPhi(tk.getDoanhThu() * 0.6);
+                tk.setLoiNhuan(tk.getDoanhThu() - tk.getChiPhi());
+                list.add(tk);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
 }
